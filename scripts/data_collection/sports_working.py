@@ -2,10 +2,13 @@ import requests
 from bs4 import BeautifulSoup
 import time
 import random
+from pathlib import Path
 import csv
 import json
 import os
 import re
+
+OUTPUT_DIR = Path(__file__).resolve().parents[2] / "outputs" / "sports"
 
 headers = {
     "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/115.0 Safari/537.36",
@@ -228,7 +231,7 @@ def get_article_content(url, title_hint=""):
         print(f"❌ 爬取失败 {url}: {e}")
         return None, None
 
-def crawl_sports_news(max_articles=20, save_file="sports_news.csv"):
+def crawl_sports_news(max_articles=20, save_file=OUTPUT_DIR / "sports_news.csv"):
     """爬取体育新闻"""
     os.makedirs(os.path.dirname(save_file) if os.path.dirname(save_file) else ".", exist_ok=True)
     
@@ -283,7 +286,7 @@ def crawl_sports_news(max_articles=20, save_file="sports_news.csv"):
     print(f"📊 成功保存 {success_count} 篇文章到 {save_file}")
     return success_count
 
-def convert_to_jsonl(csv_file="sports_news.csv", jsonl_file="data/sports.jsonl"):
+def convert_to_jsonl(csv_file=OUTPUT_DIR / "sports_news.csv", jsonl_file=OUTPUT_DIR / "sports.jsonl"):
     """转换为JSONL格式"""
     if not os.path.exists(csv_file):
         print(f"❌ CSV文件不存在: {csv_file}")
@@ -317,10 +320,10 @@ def convert_to_jsonl(csv_file="sports_news.csv", jsonl_file="data/sports.jsonl")
 if __name__ == "__main__":
     print("🚀 开始爬取新浪体育新闻...")
     
-    success_count = crawl_sports_news(max_articles=15, save_file="scripts/sports_news.csv")
+    success_count = crawl_sports_news(max_articles=15)
     
     if success_count > 0:
-        convert_to_jsonl("scripts/sports_news.csv", "data/sports.jsonl")
+        convert_to_jsonl()
         print(f"🎉 成功爬取并转换了 {success_count} 篇体育新闻！")
     else:
         print("❌ 没有成功爬取到任何文章")

@@ -1,7 +1,8 @@
 import json, re
-from collections import Counter, defaultdict
+from collections import Counter
+from pathlib import Path
 
-PER_ITEM_PATH = "/Users/turambar928/Documents/GitHub/MCP_based_KG_construction/data/rule_suggestions/per_item_rule_suggestions.jsonl"
+PER_ITEM_PATH = Path(__file__).resolve().parents[1] / "data/rule_suggestions/per_item_rule_suggestions.jsonl"
 
 ENTITY_MAP = {
     "政府部门": "政府机构", "政府机关": "政府机构", "行政机关": "政府机构",

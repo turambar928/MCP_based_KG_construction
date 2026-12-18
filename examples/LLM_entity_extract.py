@@ -1,3 +1,4 @@
+import os
 import requests
 import json
 import re
@@ -94,7 +95,7 @@ def main():
     print("中文实体抽取与关系抽取系统（基于Silicon Flow API）")
     
     # API密钥
-    api_key = "sk-igsxqudwjumptrovmyuuxemhjvhwqxnhegsuuswqpipnxfre"
+    api_key = os.environ["SILICONFLOW_API_KEY"]
     
     # 创建抽取器
     extractor = ChineseEntityRelationExtractor(api_key)

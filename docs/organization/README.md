@@ -1,5 +1,22 @@
 # 仓库整理说明
 
+## 2026-12-19 新服务器目录
+
+| 以前的位置 | 现在的位置 | 用途 |
+|---|---|---|
+| `DMKD_submission.pdf` | [archive/exports/DMKD_submission.pdf](../../archive/exports/DMKD_submission.pdf) | 老师此前查看的投稿版本 |
+| 根目录的 `kg_example.py`、`LLM_entity_extract.py` | [examples/](../../examples/) | 在线示例 |
+| `scripts/crawl.py`、`scripts/sports*.py` | [scripts/data_collection/](../../scripts/data_collection/) | 采集脚本 |
+| `scripts/data/sports.jsonl`、`scripts/scripts/sports_news.csv` | [data/sports/](../../data/sports/) | 已保存的样本 |
+| `scripts/rules.py` | [rule_generate_scripts/aggregate_rules.py](../../rule_generate_scripts/aggregate_rules.py) | 从已有建议汇总规则 |
+| `qa_gover_3` 指向旧服务器的挂载目录 | [exps/qa_gover_3/](../../exps/qa_gover_3/) | 根目录的相对链接指向同一套七个文件 |
+
+从[根目录导航](../../README.md)可进入两篇论文的进展、讲解、PDF 和源码。当前交付包使用 `python3 scripts/maintenance/check_repository.py --packages-only` 核对。下方的完整检查命令用于复查 2026-10-18 的仓库快照。
+
+新服务器使用 Python 3.11 虚拟环境。迁移时在临时目录重新编译了 Paper1 英文稿（41 页）、中文稿（39 页）和 Paper2（19 页）。Paper1 两份重编 PDF 的逐页提取文本与交付版一致。Paper2 的交付版使用 Times New Roman，新服务器自动选用包内的 TeX Gyre Termes，个别行的换行位置会变化。Tectonic 0.17.0 静态版的中文断行依赖 ICU 71.1 数据，服务器上的数据文件是 `/usr/share/icu/71.1/icudt71l.dat`。
+
+## 2026-10-18 论文目录归档
+
 整理日期：2026-10-18。整理前提交：`e660538`。本次整理调整目录和维护脚本，保留两篇当前论文的正文、公式、图表、阅读 PDF、实验数据与代码。
 
 | 论文目录 | 整理前顶层条目 | 整理后顶层条目 |

@@ -5,7 +5,7 @@
 | 目录 | 内容 |
 |---|---|
 | `manuscripts/` | 根目录旧论文 `paper.tex` |
-| `exports/` | 2026-10-02 等历史 Overleaf 包和局部更新包 |
+| `exports/` | [Paper1 旧投稿 PDF](exports/DMKD_submission.pdf)、历史 Overleaf 包和局部更新包 |
 | `docs/` | 旧修改记录、早期译文、投稿阶段记录和旧数学审计 |
 | `runtime_logs_2025/` | 早期程序运行日志 |
 

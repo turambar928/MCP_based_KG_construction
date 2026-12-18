@@ -2,13 +2,14 @@
 # -*- coding: utf-8 -*-
 
 import asyncio
+import os
 from kg_utils import KnowledgeGraphBuilder
 
 async def main():
     """知识图谱构建示例"""
     
     # 您的Silicon Flow API密钥
-    api_key = "sk-igsxqudwjumptrovmyuuxemhjvhwqxnhegsuuswqpipnxfre"
+    api_key = os.environ["SILICONFLOW_API_KEY"]
     
     # 创建知识图谱构建器（使用LLM）
     kg_builder_llm = KnowledgeGraphBuilder(api_key=api_key)

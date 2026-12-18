@@ -171,7 +171,16 @@ def inspect_package(paper, compile_papers):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--compile-papers", action="store_true", help="Compile each current Overleaf ZIP in isolation.")
+    parser.add_argument("--packages-only", action="store_true",
+                        help="Check current sources, Overleaf folders and ZIPs without writing reports.")
     args = parser.parse_args()
+    if args.packages_only:
+        if args.compile_papers:
+            parser.error("--packages-only cannot be combined with --compile-papers")
+        for paper in PAPERS:
+            result = inspect_package(paper, False)
+            print(f"{paper}: {result['files']} package files verified")
+        return
     manifest = json.loads(MANIFEST.read_text())
     archives = archived_sources(manifest)
     preserved = preserved_files(manifest)

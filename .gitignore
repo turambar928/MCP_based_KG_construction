@@ -24,11 +24,11 @@ paper1/main.pdf
 # Virtual environments
 .venv
 
-
-#test and scripts
+# Local crawl output
+/outputs/sports/
 
 # Local API credentials and original human-annotation returns
 /apis
-/qa_gover_3
+/paper1/zt/
 /exps/paper1_人工标注完整包 2/
 /exps/Paper1_真人裁决完成_2026-10-04 2/

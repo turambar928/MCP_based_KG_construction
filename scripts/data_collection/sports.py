@@ -2,7 +2,10 @@ import requests
 from bs4 import BeautifulSoup
 import time
 import random
+from pathlib import Path
 import csv
+
+OUTPUT_DIR = Path(__file__).resolve().parents[2] / "outputs" / "sports"
 
 # 爬取的目标：新浪体育新闻
 BASE_URL = "https://sports.sina.com.cn/"
@@ -42,8 +45,9 @@ def get_article_content(url):
         return None, None
 
 
-def crawl_sina_sports(start_page=1, end_page=3, save_file="sports_news.csv"):
+def crawl_sina_sports(start_page=1, end_page=3, save_file=OUTPUT_DIR / "sports_news.csv"):
     """批量爬取新浪体育新闻"""
+    Path(save_file).parent.mkdir(parents=True, exist_ok=True)
     with open(save_file, "w", newline="", encoding="utf-8") as f:
         writer = csv.writer(f)
         writer.writerow(["title", "content", "url"])  # CSV 表头
