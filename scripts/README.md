@@ -2,6 +2,8 @@
 
 | 目录 | 用途 |
 |---|---|
+| `clients/` | 普通版、增强版 MCP 客户端，在根目录用 `uv run python -m scripts.clients.kg_client` 或 `uv run python -m scripts.clients.kg_client_enhanced` 启动 |
+| `examples/` | 图谱构建和实体抽取示例 |
 | `data_collection/` | 金融、环境和体育新闻采集工具 |
 | `documentation/` | 导读 PDF 导出 |
 | `converters/` | JSONL、CSV、Neo4j 格式转换 |

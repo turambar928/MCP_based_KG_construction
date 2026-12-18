@@ -18,11 +18,11 @@ The system is built on the MCP (Model Context Protocol) architecture, providing 
 - `evaluate_kg/`: KG quality evaluation utilities.
 - `data/`: datasets, KG CSV files, and rule-test data.
 - `exps/`: experiment scripts and result artifacts for the papers.
-- `paper1/`, `paper2/`: LaTeX sources, figures, and references for the two papers.
+- `paper1 merge/`, `paper2/`: current LaTeX sources, figures and references. The earlier Paper1 is in `paper1/`.
 - `rule_generate_scripts/`: rule generation and rule evaluation scripts.
 - `scripts/`: utility scripts, organized by converters, data generation, and monitoring.
 - `docs/`: audits, usage notes, paper revision records, and method explanations.
-- `outputs/`: generated graph exports and other non-source outputs.
+- `archive/exports/graph_exports/`: saved HTML, Cypher and TSV examples. New sports crawls create `outputs/sports/` on demand.
 
 See `docs/README.md` for the detailed file placement guide.
 
@@ -120,7 +120,7 @@ After running this command, click the link that appears after "MCP Inspector is 
 
 #### b. Using Client Code
 ```bash
-uv run kg_client.py
+uv run python -m scripts.clients.kg_client
 ```
 After the connection is successful, enter your text to view the results.
 
@@ -177,7 +177,7 @@ quit
 ### Programmatic Usage
 
 ```python
-from kg_client import KnowledgeGraphClient
+from scripts.clients.kg_client import KnowledgeGraphClient
 
 async def main():
     client = KnowledgeGraphClient()
@@ -265,7 +265,7 @@ The system exposes the following MCP tools for integration:
 
 ```
 ├── kg_server.py              # Main MCP server implementation
-├── kg_client.py              # Interactive client for testing
+├── scripts/clients/kg_client.py              # Interactive client for testing
 ├── kg_utils.py               # Core knowledge graph construction utilities
 ├── kg_visualizer.py          # HTML visualization generator
 ├── data_quality.py           # Stage 1: Data quality assessment
@@ -278,7 +278,7 @@ The system exposes the following MCP tools for integration:
 ### Core Components
 
 - **`kg_server.py`**: MCP server that orchestrates the 3-stage pipeline
-- **`kg_client.py`**: Command-line client for interactive testing and batch processing
+- **`scripts/clients/kg_client.py`**: Command-line client for interactive testing and batch processing
 - **`kg_utils.py`**: Knowledge graph construction engine with rule-based and LLM-enhanced extraction
 - **`kg_visualizer.py`**: Generates interactive HTML visualizations using Plotly
 - **`data_quality.py`**: Implements quality assessment algorithms for completeness, consistency, and relevance
@@ -331,11 +331,11 @@ Refer to the "Running Tests" section above for three different testing methods:
 
 ```bash
 # Quick test with demonstration examples
-uv run kg_client.py
+uv run python -m scripts.clients.kg_client
 # Then type: demo
 
 # Test with custom input
-uv run kg_client.py "Your test text here"
+uv run python -m scripts.clients.kg_client "Your test text here"
 ```
 
 ### Adding New Features

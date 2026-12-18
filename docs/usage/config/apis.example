@@ -1,4 +1,4 @@
-# Copy to the ignored local file `apis` and fill in your own credentials.
+# Copy to the ignored file `apis` in the repository root and fill in your own credentials.
 # Never commit a real API key. API origin or /v1 base URL is supported.
 key: sk-REPLACE_WITH_YOUR_API_KEY
 url: https://api.example.com/v1

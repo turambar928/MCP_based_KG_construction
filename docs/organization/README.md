@@ -4,8 +4,11 @@
 
 | 以前的位置 | 现在的位置 | 用途 |
 |---|---|---|
+| 根目录的 `kg_client.py`、`kg_client_enhanced.py` | [scripts/clients/](../../scripts/clients/) | 普通版与增强版 MCP 客户端 |
+| 根目录的 `.env.example`、`apis.example` | [docs/usage/config/](../usage/config/) | 可复制的配置样例 |
+| `outputs/graph_exports/` | [archive/exports/graph_exports/](../../archive/exports/graph_exports/) | 原有八份 HTML、Cypher 和三元组导出 |
 | `DMKD_submission.pdf` | [archive/exports/DMKD_submission.pdf](../../archive/exports/DMKD_submission.pdf) | 老师此前查看的投稿版本 |
-| 根目录的 `kg_example.py`、`LLM_entity_extract.py` | [examples/](../../examples/) | 在线示例 |
+| 根目录的 `kg_example.py`、`LLM_entity_extract.py` | [scripts/examples/](../../scripts/examples/) | 在线示例 |
 | `scripts/crawl.py`、`scripts/sports*.py` | [scripts/data_collection/](../../scripts/data_collection/) | 采集脚本 |
 | `scripts/data/sports.jsonl`、`scripts/scripts/sports_news.csv` | [data/sports/](../../data/sports/) | 已保存的样本 |
 | `scripts/rules.py` | [rule_generate_scripts/aggregate_rules.py](../../rule_generate_scripts/aggregate_rules.py) | 从已有建议汇总规则 |

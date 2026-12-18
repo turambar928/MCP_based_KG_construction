@@ -6,6 +6,7 @@
 |---|---|
 | `manuscripts/` | 根目录旧论文 `paper.tex` |
 | `exports/` | [Paper1 旧投稿 PDF](exports/DMKD_submission.pdf)、历史 Overleaf 包和局部更新包 |
+| [exports/graph_exports/](exports/graph_exports/) | 早期运行保存的八份图谱导出，可查看 HTML 图或读取 Cypher、TSV 和 TXT |
 | `docs/` | 旧修改记录、早期译文、投稿阶段记录和旧数学审计 |
 | `runtime_logs_2025/` | 早期程序运行日志 |
 

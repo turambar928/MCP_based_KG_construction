@@ -31,7 +31,7 @@ kg_server.py    # 主要的 MCP 服务器
 data_quality.py             # 数据质量评估模块
 knowledge_completion.py      # 知识补全模块
 kg_utils.py                 # 知识图谱构建工具
-kg_client.py                # 测试客户端
+scripts/clients/kg_client.py # 测试客户端
 kg_visualizer.py             # 可视化工具
 ```
 
@@ -90,7 +90,7 @@ npx -y @modelcontextprotocol/inspector uv run kg_server.py
 
 b. 使用客户端代码运行
 ```bash
-uv run kg_client.py
+uv run python -m scripts.clients.kg_client
 ```
 显示连接成功后输入文本，即可查看。
 ![客户端代码运行](../assets/demo_images/2.png)

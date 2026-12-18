@@ -1,6 +1,8 @@
 import json
 import asyncio
 import os
+from pathlib import Path
+import sys
 import webbrowser
 from typing import Optional
 from contextlib import AsyncExitStack
@@ -26,8 +28,8 @@ class KnowledgeGraphClient:
     async def connect_to_server(self):
         """连接到知识图谱服务器"""
         server_params = StdioServerParameters(
-            command='python',
-            args=['kg_server.py'],
+            command=sys.executable,
+            args=[str(Path(__file__).resolve().parents[2] / "kg_server.py")],
             env=None
         )
 

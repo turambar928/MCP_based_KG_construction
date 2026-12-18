@@ -10,22 +10,34 @@
 | 改正文或上传 Overleaf | [源码](<paper1 merge/README.md>) · [完整 ZIP](<paper1 merge/paper1_merge_overleaf.zip>) | [源码](paper2/README.md) · [完整 ZIP](paper2/paper2_overleaf.zip) |
 | 查某个实验的数据和结果 | [实验导读](<paper1 merge/docs/guides/EXPERIMENTS.md>) | [实验导读](paper2/docs/guides/EXPERIMENTS.md) |
 
-## 目录怎么分
+## 根目录里哪些需要保留
 
-| 目录或文件 | 用途 |
+**平时改论文，只用 `paper1 merge/` 和 `paper2/`。** 给老师汇报时，用上表链接的四份中文讲解与进展文档。上传 Overleaf 时，只需对应的一个完整 ZIP。
+
+| 什么时候会用 | 根目录中的项目 | 用途及保留理由 |
+|---|---|---|
+| 改论文、准备投稿 | `paper1 merge/`、`paper2/` | 两篇当前稿的源码、PDF、投稿材料和 Overleaf 包。 |
+| 查实验或回复审稿意见 | [exps/](exps/README.md)、[data/](data/README.md) | 前者保存实验协议、模型输出和评分；后者保存输入数据、图谱和规则样本。验证论文数字时需要。 |
+| 对照导师修改、重画实验图 | [paper1/](paper1/README.md) | 含合并前的归档、本机导师原稿 `zt/` 和实验读取的 `figure_style.py`，整目录需要保留。 |
+| 启动图谱服务 | `kg_server.py`、`kg_server_enhanced.py` | 普通版和增强版入口。转换工具按这两个文件名启动服务。 |
+| 改图谱构建流程 | `data_quality.py`、`knowledge_completion.py`、`kg_utils.py`、`kg_visualizer.py` | 依次负责数据质量、知识补全、图谱构建、图形展示。服务器按模块名导入，Paper2 还校验其中 `kg_utils.py` 和 `kg_server.py` 的源码。 |
+| 改修复、评分或规则 | `content_enhancement/`、`evaluate_kg/`、`rule_generate_scripts/` | 分别是图谱诊断与编辑、图谱评价、规则生成与评价。实验会导入代码、读取节点表或核对规则脚本，需保留现有路径。 |
+| 运行、测试项目 | [scripts/](scripts/README.md)、`tests/` | 客户端、示例和维护工具统一在 `scripts/`；自动测试在 `tests/`。 |
+| 查说明、找旧版本 | [docs/](docs/README.md)、[archive/](archive/README.md) | 前者放使用手册和配置样例；后者放旧稿、日志和图谱导出。日常写稿可跳过，追溯历史时再用。 |
+| 复现旧实验 | `qa_gover_3` | 指向 `exps/qa_gover_3/` 的相对链接，旧脚本用它读取政务评价文件。只占一个链接。 |
+
+### 配置、缓存和本机文件
+
+| 项目 | 是否需要 |
 |---|---|
-| `paper1 merge/`、`paper2/` | 两篇论文的当前源码、PDF 和 Overleaf 交付包 |
-| `paper1/` | 合并前 Paper1 的压缩归档、老师原稿，以及实验使用的画图样式文件 |
-| `content_enhancement/`、`evaluate_kg/` | 图谱检查、修复和评价代码 |
-| `exps/` | 实验代码、冻结配置、输出和评分结果；[实验索引](exps/README.md) |
-| [data/](data/README.md) | 数据集、图谱 CSV、规则测试数据和体育新闻样本 |
-| [scripts/](scripts/README.md)、`rule_generate_scripts/` | 数据采集、格式转换和规则工具 |
-| `examples/` | 两个独立的图谱构建与实体抽取示例 |
-| `tests/` | 离线验证和原有测试 |
-| `docs/` | 使用说明、方法解释和目录说明 |
-| `archive/` | 旧论文、旧导出包、历史文档和运行日志 |
-| `outputs/` | 程序生成的图谱等输出 |
-| `kg_server*.py`、`kg_client*.py` 等根目录 Python 文件 | 原有程序入口和模块；保留路径以便现有命令和实验继续使用 |
+| `README.md`、四份 `Paper1_*.md` / `Paper2_*.md` | 阅读和汇报入口，按约定放在根目录。 |
+| `pyproject.toml`、`uv.lock`、`.python-version` | 记录 Python 版本、运行依赖和测试依赖，重建环境时需要。 |
+| `.git/`、`.gitignore` | Git 历史、分支及忽略规则，保留。 |
+| `.env`、`api`、`apis` | 本机凭据。在线服务和不同批次的实验按原文件名读取。只留在本机。配置格式见[样例目录](docs/usage/config/)。 |
+| `.venv/` | 当前 Python 环境，运行时需要；可按下方命令重建。 |
+| `__pycache__/`、`.pytest_cache/` | Python 和测试缓存，可清理，下次运行会自动生成。 |
+| `.idea/`、`.vscode/`、`.claude/` | 编辑器与开发工具的本机设置。可以保留自己的偏好，论文编译和实验无需这些设置。 |
+| `outputs/` | 运行体育采集脚本时按需创建。已有图谱导出已收进[历史样本](archive/exports/graph_exports/)。 |
 
 ## 论文目录里的文件都需要吗
 
@@ -50,7 +62,7 @@ uv sync --locked --python 3.11
 uv run --locked python kg_server.py
 ```
 
-增强版入口是 `kg_server_enhanced.py`。服务使用本地配置，示例见 `.env.example` 和 `apis.example`。两个在线示例从环境变量 `SILICONFLOW_API_KEY` 读取密钥，可通过 `uv run --locked python -m examples.kg_example` 或 `uv run --locked python -m examples.LLM_entity_extract` 运行。
+增强版入口是 `kg_server_enhanced.py`。普通客户端用 `uv run --locked python -m scripts.clients.kg_client`，增强客户端用 `uv run --locked python -m scripts.clients.kg_client_enhanced`。配置样例在 [docs/usage/config/](docs/usage/config/)，填写后的配置放在仓库根目录。两个在线示例从环境变量 `SILICONFLOW_API_KEY` 读取密钥，可通过 `uv run --locked python -m scripts.examples.kg_example` 或 `uv run --locked python -m scripts.examples.LLM_entity_extract` 运行。
 
 下列命令可核对论文交付文件，并运行离线测试。论文检查会比对源码、Overleaf 文件夹和 ZIP 中每个文件的 SHA-256。
 

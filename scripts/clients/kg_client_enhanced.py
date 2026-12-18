@@ -1,6 +1,8 @@
 import json
 import asyncio
 import os
+from pathlib import Path
+import sys
 import webbrowser
 from typing import Optional
 from contextlib import AsyncExitStack
@@ -26,8 +28,8 @@ class EnhancedKGClient:
     async def connect_to_server(self):
         """连接到增强版知识图谱服务器"""
         server_params = StdioServerParameters(
-            command='python',
-            args=['kg_server_enhanced.py'],
+            command=sys.executable,
+            args=[str(Path(__file__).resolve().parents[2] / "kg_server_enhanced.py")],
             env=os.environ
         )
 
