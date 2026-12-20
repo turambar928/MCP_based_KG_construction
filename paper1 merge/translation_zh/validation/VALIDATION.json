@@ -1,16 +1,16 @@
 {
   "status": "passed",
-  "source_pdf_sha256": "6b576fd43dd46933cf4aece7e77e1efa11d361a1cd28c9a9f3f7906c1565be83",
-  "source_pdf_pages": 41,
-  "translation_pdf_sha256": "c51b38820f5277e63d76ab89a4dd2e7020119ec59f02097f46fa508a44323a03",
-  "translation_pdf_pages": 39,
+  "source_pdf_sha256": "8ed0dc6f91e3ef6295d57fbb5ece511178aefd7f00a1acec66ecbc78b52440c4",
+  "source_pdf_pages": 42,
+  "translation_pdf_sha256": "6f31149a39561de0ab34b9faca90d15e0d91bfeb1827131032be7a71fccfbf77",
+  "translation_pdf_pages": 40,
   "content_counts": {
     "display_equations": 16,
     "inline_expressions": 165,
     "tables": 21,
     "figures": 11,
     "algorithms": 2,
-    "references": 44
+    "references": 45
   },
   "sections": {
     "abstract.tex": {
@@ -59,8 +59,8 @@
       "headings_labels_citations_and_figures_preserved": true
     },
     "introduction.tex": {
-      "source_sha256": "f9ab1fd225323b55e5618588d7923c17cb4c213b1b84a5ba425aa1d52f32bf35",
-      "translation_sha256": "2450cb1dae8d3ec6541bdbab800989130417d05061eb8b55b95b0ba1b5936ab5",
+      "source_sha256": "27eb38ccdcc88e960079471466296276472d78f8adcd4f23d4db2a29b63d7b16",
+      "translation_sha256": "5712eb2c8fb8086da91d4043c85172e8d224c81a9d6cd53e339a1ee287d73ef1",
       "display_equations": 0,
       "inline_expressions": 0,
       "tables": 0,
@@ -91,10 +91,10 @@
   "english_sources_unchanged": true,
   "critical_compile_messages": [],
   "visual_review": {
-    "date": "2026-11-10",
+    "date": "2026-12-21",
     "status": "passed",
-    "pdf_sha256": "c51b38820f5277e63d76ab89a4dd2e7020119ec59f02097f46fa508a44323a03",
-    "scope": "Complete PDF overview; reorganized evaluation, result tables, and receipt appendix inspected at higher resolution",
+    "pdf_sha256": "6f31149a39561de0ab34b9faca90d15e0d91bfeb1827131032be7a71fccfbf77",
+    "scope": "Overview of all pages and detailed review of the introduction, contributions and transition to related work.",
     "overview_pages": [
       1,
       2,
@@ -134,15 +134,13 @@
       36,
       37,
       38,
-      39
+      39,
+      40
     ],
     "high_resolution_pages": [
-      17,
-      19,
-      20,
-      22,
-      24,
-      33
+      1,
+      2,
+      3
     ],
     "issues_found": []
   },

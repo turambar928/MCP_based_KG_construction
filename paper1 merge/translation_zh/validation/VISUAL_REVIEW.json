@@ -1,8 +1,8 @@
 {
-  "date": "2026-11-10",
+  "date": "2026-12-21",
   "status": "passed",
-  "pdf_sha256": "c51b38820f5277e63d76ab89a4dd2e7020119ec59f02097f46fa508a44323a03",
-  "scope": "Complete PDF overview; reorganized evaluation, result tables, and receipt appendix inspected at higher resolution",
+  "pdf_sha256": "6f31149a39561de0ab34b9faca90d15e0d91bfeb1827131032be7a71fccfbf77",
+  "scope": "Overview of all pages and detailed review of the introduction, contributions and transition to related work.",
   "overview_pages": [
     1,
     2,
@@ -42,15 +42,13 @@
     36,
     37,
     38,
-    39
+    39,
+    40
   ],
   "high_resolution_pages": [
-    17,
-    19,
-    20,
-    22,
-    24,
-    33
+    1,
+    2,
+    3
   ],
   "issues_found": []
 }

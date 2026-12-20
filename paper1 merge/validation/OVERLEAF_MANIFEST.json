@@ -15,7 +15,7 @@
     "related_work.tex"
   ],
   "file_sha256": {
-    "README.md": "f849d3a9f379a8d3217d047c137fb697641ed39f2e5fcb00adc7ee7d2a36d991",
+    "README.md": "343125758e7fec3984ad5e539d774ff9704145d7c4fdb978295d60d5a9ab0452",
     "figure/experiments/cuad_contracts.pdf": "75665bf69d036be64bcb1b601421eb39c1ec5612fa59c286bacdc6b08143de0e",
     "figure/experiments/diagnostic_scaling.pdf": "74a83be95bda41dd1752a757cb6189fe7c51a8bba88989449a68439c88eaa38a",
     "figure/experiments/external_receipts.pdf": "99f8a2ecaaa996f13d6adca4ef62cc368ca95a86bcb4d430847285511843eb6f",
@@ -28,7 +28,7 @@
     "figure/method/image2.pdf": "622c3749f91c2c61b3e799c00d467912d2a8a598479e8ef364298ea5706d490f",
     "figure/method/image3.pdf": "e26daf3358e701249d25936fa0db8eda9879fa7d76a54fad1b4c9f2bf1a2f9ad",
     "latexmkrc": "1caed922c71f9af5ac21d14fe4d1181475974b3b3a054f13d56a1fd02d0ca56b",
-    "main.pdf": "6b576fd43dd46933cf4aece7e77e1efa11d361a1cd28c9a9f3f7906c1565be83",
+    "main.pdf": "8ed0dc6f91e3ef6295d57fbb5ece511178aefd7f00a1acec66ecbc78b52440c4",
     "main.tex": "2af8a170e248c4462ba2324ab896e580cf4a708cb4a0373b5078ab27b19194fe",
     "references.bib": "5ab80426c45697aafc05edcfd2f5c2f30caf433bcf1eee4d33804c676b95f5c6",
     "sections/abstract.tex": "1964e74392fa7c327cb94a60d779098856709dbad35eaaff0e5a786a3594b1b1",
@@ -36,11 +36,11 @@
     "sections/conclusion.tex": "9397b05c7723481716a288b18303225cda704258e552769a52afcbe03dafa62a",
     "sections/declarations.tex": "248dcedb4c7babb4469a5ad1e6feb42ed4f3a019baffdc702cc3cde6883ce159",
     "sections/experiments.tex": "1d7d48f2ab3bf1f7528620cacd588c2d7bf0d0ec3e684f45761960210e444df9",
-    "sections/introduction.tex": "f9ab1fd225323b55e5618588d7923c17cb4c213b1b84a5ba425aa1d52f32bf35",
+    "sections/introduction.tex": "27eb38ccdcc88e960079471466296276472d78f8adcd4f23d4db2a29b63d7b16",
     "sections/methodology.tex": "61b5c1586484ced7db0d17b28605dfb106d15e013edfbec9f9d39cb218381052",
     "sections/related_work.tex": "55ffe291be30287d7f46bb293f27190b2df297685823ae12467f2d722540d787",
     "sn-basic.bst": "4b368414cc5593169907933b417aacfdb0ce905866a39bdf55d21aad65e9d46c",
     "sn-jnl.cls": "36d0c3273a59d48dc6a9c7b080dfa1ec50dc10229d8751568d1f2e490ffa5ecc"
   },
-  "zip_sha256": "b10d9679d13cb450c6869b5ff2db64d895f181b36ae61d3104e779e80be15b43"
+  "zip_sha256": "aed10c097ff2ea5f5cc9d8f8effa9f12296134bd48c2d193ae441a889944a04b"
 }
